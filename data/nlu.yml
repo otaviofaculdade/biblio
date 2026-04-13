@@ -1,0 +1,86 @@
+version: "3.1"
+
+nlu:
+- intent: cumprimento
+  examples: |
+    - oi
+    - olá
+    - bom dia
+    - boa tarde
+    - boa noite
+    - tudo bem?
+    - oi, preciso de ajuda
+    - olá, pode me ajudar?
+    - hey
+    - oi tudo certo?
+
+- intent: encerramento
+  examples: |
+    - tchau
+    - até mais
+    - adeus
+    - obrigado
+    - valeu
+    - até logo
+    - muito obrigado pela ajuda
+    - até
+    - obrigado, pode fechar
+    - encerrar
+
+- intent: pesquisar_titulo
+  examples: |
+    - gostaria de encontrar o livro [Vidas Secas](nome_livro)
+    - você tem [O Cortiço](nome_livro) no acervo?
+    - preciso do livro [Capitães da Areia](nome_livro)
+    - tem [Iracema](nome_livro) disponível?
+    - pode me ajudar a achar [Grande Sertão Veredas](nome_livro)
+    - estou procurando [Quarto de Despejo](nome_livro)
+    - quero encontrar [Menino de Engenho](nome_livro)
+    - existe [A Hora da Estrela](nome_livro)?
+    - pesquisar pelo título [Dois Irmãos](nome_livro)
+    - você conhece [Leite Derramado](nome_livro)?
+    - preciso localizar [Olhai os Lírios do Campo](nome_livro)
+    - tem [Ensaio sobre a Cegueira](nome_livro)?
+    - pesquisar por título
+    - localizar um livro pelo título
+    - quero buscar pelo título
+
+- intent: pesquisar_autor
+  examples: |
+    - quero livros de [Graciliano Ramos](nome_autor)
+    - tem obras de [Aluísio Azevedo](nome_autor)?
+    - me mostre livros de [Jorge Amado](nome_autor)
+    - procuro títulos de [José de Alencar](nome_autor)
+    - livros escritos por [Guimarães Rosa](nome_autor)
+    - estou atrás de obras de [Carolina Maria de Jesus](nome_autor)
+    - pesquisar autor [José Lins do Rego](nome_autor)
+    - quero ver livros de [Clarice Lispector](nome_autor)
+    - tem algo de [Milton Hatoum](nome_autor)?
+    - gostaria de obras de [Chico Buarque](nome_autor)
+    - livros do [Érico Veríssimo](nome_autor)
+    - me indica algo de [José Saramago](nome_autor)
+    - obras da [Clarice Lispector](nome_autor)
+    - títulos do [Jorge Amado](nome_autor)
+    - pesquisar por autor
+    - quero localizar por autor
+    - buscar livros de um autor
+
+- intent: pesquisar_tema
+  examples: |
+    - quero livros sobre [literatura brasileira](categoria)
+    - tem livros de [contos](categoria)?
+    - gostaria de algo sobre [poesia](categoria)
+    - me recomenda um livro de [biologia](categoria)
+    - procuro obras de [física](categoria)
+    - tem algum sobre [química](categoria)?
+    - quero livros de [direito](categoria)
+    - pesquisar por categoria [medicina](categoria)
+    - tem títulos de [ciências sociais](categoria)?
+    - procuro sobre [economia](categoria)
+    - livros de [arquitetura](categoria)
+    - quero algo de [geografia](categoria)
+    - livros sobre [contos](categoria)
+    - obras de [poesia](categoria)
+    - pesquisar por tema
+    - quero localizar por categoria
+    - buscar livros por assunto

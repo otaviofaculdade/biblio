@@ -1,0 +1,44 @@
+version: "3.1"
+
+stories:
+
+- story: pesquisa por titulo completa
+  steps:
+    - intent: cumprimento
+    - action: utter_cumprimento
+    - intent: pesquisar_titulo
+    - action: action_pesquisar_titulo
+
+- story: pesquisa por titulo direta
+  steps:
+    - intent: pesquisar_titulo
+    - action: action_pesquisar_titulo
+
+- story: pesquisa por autor completa
+  steps:
+    - intent: cumprimento
+    - action: utter_cumprimento
+    - intent: pesquisar_autor
+    - action: action_pesquisar_autor
+
+- story: pesquisa por autor direta
+  steps:
+    - intent: pesquisar_autor
+    - action: action_pesquisar_autor
+
+- story: pesquisa por tema completa
+  steps:
+    - intent: cumprimento
+    - action: utter_cumprimento
+    - intent: pesquisar_tema
+    - action: action_pesquisar_tema
+
+- story: pesquisa por tema direta
+  steps:
+    - intent: pesquisar_tema
+    - action: action_pesquisar_tema
+
+- story: despedida
+  steps:
+    - intent: encerramento
+    - action: utter_encerramento

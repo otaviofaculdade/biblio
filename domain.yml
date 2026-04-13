@@ -1,0 +1,58 @@
+version: "3.1"
+
+intents:
+  - cumprimento
+  - encerramento
+  - pesquisar_titulo
+  - pesquisar_autor
+  - pesquisar_tema
+
+entities:
+  - nome_livro
+  - nome_autor
+  - categoria
+
+slots:
+  nome_livro:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: nome_livro
+
+  nome_autor:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: nome_autor
+
+  categoria:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: categoria
+
+responses:
+
+  utter_cumprimento:
+    - text: "Oi! Seja bem-vindo ao Acervo Digital! Posso ajudar você a encontrar livros por título, autor ou categoria."
+
+  utter_encerramento:
+    - text: "Até a próxima! Espero ter ajudado. Boas leituras!"
+
+  utter_solicitar_titulo:
+    - text: "Me diga o título do livro que você quer encontrar."
+
+  utter_solicitar_autor:
+    - text: "Qual é o nome do autor que você está procurando?"
+
+  utter_solicitar_tema:
+    - text: "Sobre qual tema ou categoria você gostaria de pesquisar?"
+
+actions:
+  - action_pesquisar_titulo
+  - action_pesquisar_autor
+  - action_pesquisar_tema
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
