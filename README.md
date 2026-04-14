@@ -21,13 +21,16 @@ O bot identifica a intenção do usuário (pesquisa por título, autor ou tema) 
 
 - Python 3.8+
 - Rasa 3.1
+- Streamlit (`pip install streamlit`)
 - Ambiente conda com Rasa instalado
 
 ---
 
 ## Como executar
 
-Abra dois terminais na pasta do projeto com o ambiente conda com Rasa instalado e ative-os:
+O modelo já está incluído na pasta `models/` — não é necessário treinar ao clonar o repositório.
+
+Ative o ambiente conda e abra os terminais na pasta do projeto:
 
 ```bash
 conda activate <ambiente>
@@ -38,20 +41,36 @@ conda activate <ambiente>
 rasa run actions
 ```
 
-**Terminal 2 — chat:**
+**Terminal 2 — servidor Rasa com API:**
 ```bash
-rasa shell
+rasa run --enable-api --cors "*"
 ```
+
+### Opção A — Interface Streamlit
+
+**Terminal 3:**
+```bash
+cd interface
+python -m streamlit run app.py
+```
+
+Acesse `http://localhost:8501` no navegador.
+
+### Opção B — Interface HTML
+
+Abra o arquivo `interface/index.html` diretamente no navegador.
 
 ---
 
 ## Como treinar
 
+Retreine apenas se alterar os dados de treinamento (`nlu.yml`, `stories.yml` ou `domain.yml`):
+
 ```bash
 rasa train
 ```
 
-O modelo treinado será salvo na pasta `models/`.
+O novo modelo será salvo na pasta `models/`.
 
 ---
 
@@ -71,12 +90,17 @@ O modelo treinado será salvo na pasta `models/`.
 
 ```
 biblio_rasa/
-├── actions/actions.py     # Ações customizadas (consulta à API)
+├── actions/actions.py        # Ações customizadas (consulta à API)
 ├── data/
-│   ├── nlu.yml            # Exemplos de treinamento
-│   ├── stories.yml        # Fluxos de conversa
-│   └── rules.yml          # Regras fixas
-├── models/                # Modelos treinados
-├── config.yml             # Configuração do pipeline (idioma: pt)
-└── domain.yml             # Intenções, entidades, slots e respostas
+│   ├── nlu.yml               # Exemplos de treinamento
+│   ├── stories.yml           # Fluxos de conversa
+│   └── rules.yml             # Regras fixas
+├── interface/
+│   ├── app.py                # Interface Streamlit
+│   ├── index.html            # Interface HTML
+│   ├── style.css             # Estilos da interface HTML
+│   └── script.js             # Lógica da interface HTML
+├── models/                   # Modelos treinados
+├── config.yml                # Configuração do pipeline (idioma: pt)
+└── domain.yml                # Intenções, entidades, slots e respostas
 ```
