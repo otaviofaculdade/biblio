@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acervo Digital</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <header>
+    <div class="avatar-wrap">
+      <div class="avatar">📚</div>
+      <div class="status-dot" id="statusDot"></div>
+    </div>
+    <div class="header-info">
+      <div class="header-name">Acervo Digital</div>
+      <div class="header-sub" id="statusText">● conectando...</div>
+    </div>
+    <div class="header-actions">
+      <div class="endpoint-badge" onclick="openModal()" title="Configurar endpoint">
+        <span>Rasa:</span> <span id="endpointLabel">localhost:5005</span>
+      </div>
+      <button class="icon-btn" onclick="clearChat()" title="Limpar conversa">🗑</button>
+    </div>
+  </header>
+
+  <!-- Messages -->
+  <div class="messages" id="messages">
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">📚</div>
+      <h2>Bem-vindo ao Acervo Digital</h2>
+      <p>Encontre livros por título, autor ou categoria. Use uma das sugestões abaixo ou digite sua mensagem.</p>
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="sendQuick('oi')">Olá!</button>
+        <button class="quick-btn" onclick="sendQuick('procuro pelo título Vidas Secas')">Buscar título</button>
+        <button class="quick-btn" onclick="sendQuick('quero livros de Clarice Lispector')">Buscar autor</button>
+        <button class="quick-btn" onclick="sendQuick('quero livros sobre poesia')">Buscar tema</button>
+      </div>
+    </div>
+    <div class="divider" id="startDivider" style="display:none">— início da conversa —</div>
+
+    <!-- Typing indicator -->
+    <div class="msg-row bot typing-row" id="typing">
+      <div class="msg-icon">📚</div>
+      <div class="typing-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-area">
+    <div class="input-row">
+      <textarea id="input" placeholder="Digite sua mensagem..." rows="1"
+        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="send()">➤</button>
+    </div>
+    <div class="input-hint">Enter para enviar &nbsp;·&nbsp; Shift+Enter nova linha</div>
+  </div>
+
+</div>
+
+<!-- Config Modal -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3>Configurar Endpoint Rasa</h3>
+    <label>URL DO SERVIDOR RASA</label>
+    <input type="text" id="rasaUrlInput" placeholder="http://localhost:5005" />
+    <p class="modal-hint">
+      Certifique-se de que o Rasa está rodando com:<br />
+      <code>rasa run --enable-api --cors="*"</code>
+    </p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="saveConfig()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
